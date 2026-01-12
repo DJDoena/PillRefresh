@@ -350,3 +350,4 @@ MigrationBackup/
 .ionide/
 
 /PillRefresh/Properties/launchSettings.json
+/PillRefresh.exe.lnk

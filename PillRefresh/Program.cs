@@ -9,6 +9,10 @@ using Res = PillRefresh.Resource;
 
 internal static class Program
 {
+    private const string CountrycodeParameter = "countrycode";
+
+    private const string AdministrativedivisionParameter = "administrativedivision";
+
     private static void Main(string[] args)
     {
         var (countryCode, administrativeDivision, language) = GetParameters(args);
@@ -33,14 +37,14 @@ internal static class Program
         {
             countryCode = "de";
 
-            Console.WriteLine($"No countryCode parameter given. Assuming '{countryCode}'.");
+            Console.WriteLine($"No {CountrycodeParameter} parameter given. Assuming '{countryCode}'.");
         }
 
         if (string.IsNullOrWhiteSpace(administrativeDivision))
         {
             administrativeDivision = "RheinlandPfalz";
 
-            Console.WriteLine($"No administrativeDivision parameter given. Assuming '{administrativeDivision}'.");
+            Console.WriteLine($"No {AdministrativedivisionParameter} parameter given. Assuming '{administrativeDivision}'.");
         }
 
         bool doAnotherCalculation;
@@ -81,7 +85,7 @@ internal static class Program
             {
                 var lowered = a.ToLowerInvariant();
 
-                var startsWith = lowered.StartsWith("/countrycode=")
+                var startsWith = lowered.StartsWith($"/{CountrycodeParameter}=")
                     || lowered.StartsWith("/country=")
                     || lowered.StartsWith("/c=");
 
@@ -94,7 +98,7 @@ internal static class Program
             {
                 var lowered = a.ToLowerInvariant();
 
-                var startsWith = lowered.StartsWith("/administrativedivision=")
+                var startsWith = lowered.StartsWith($"/{AdministrativedivisionParameter}=")
                     || lowered.StartsWith("/state=")
                     || lowered.StartsWith("/bundesland=")
                     || lowered.StartsWith("/land=")
