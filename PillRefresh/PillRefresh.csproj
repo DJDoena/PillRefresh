@@ -14,7 +14,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\PillRefreshLib\PillRefreshLib.csproj" />
+	  <PackageReference Include="DoenaSoft.PillRefresh" Version="1.0.0" />
 	</ItemGroup>
 
 </Project>
