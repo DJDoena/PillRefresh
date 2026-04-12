@@ -8,7 +8,30 @@
 		<LangVersion>latest</LangVersion>
 		<Version>1.0.0</Version>
 		<FileVersion>1.0.0</FileVersion>
+		<PackageId>DoenaSoft.PillRefresh</PackageId>
+		<Title>PillRefresh - Medication Reminder Calculator</Title>
+		<Authors>DJ Doena</Authors>
+		<Company>DoenaSoft</Company>
+		<Product>PillRefresh</Product>
+		<Description>A .NET library for calculating medication supply duration and generating calendar reminders with automatic weekend and holiday avoidance. Supports multiple target frameworks and generates iCalendar (.ics) files compatible with Outlook, Google Calendar, and other applications.</Description>
+		<Copyright>2022 - 2026</Copyright>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageProjectUrl>https://github.com/DJDoena/PillRefresh</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/DJDoena/PillRefresh</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>djdsoft.png</PackageIcon>
+		<PackageTags>medication;prescription;reminder;calendar;icalendar;ics;pills;healthcare;medical;holidays;appointments</PackageTags>
+		<PackageReleaseNotes>Initial release with core functionality for medication supply calculation and calendar event generation.</PackageReleaseNotes>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+		<NeutralLanguage>en</NeutralLanguage>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="djdsoft.png" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Ical.Net" Version="5.2.1" />

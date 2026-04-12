@@ -8,15 +8,26 @@ using Res = DoenaSoft.PillRefresh.Resource;
 
 namespace DoenaSoft.PillRefresh;
 
+/// <summary>
+/// Provides functionality for calculating pill supply and creating calendar reminders.
+/// </summary>
 public sealed class PillCalculator
 {
     private readonly IInteraction _interaction;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PillCalculator"/> class.
+    /// </summary>
+    /// <param name="interaction">The interaction interface for user communication.</param>
     public PillCalculator(IInteraction interaction)
     {
         _interaction = interaction;
     }
 
+    /// <summary>
+    /// Prompts the user for the number of pills remaining and returns the value.
+    /// </summary>
+    /// <returns>The number of pills left.</returns>
     public double GetPillCount()
     {
         bool inputSuccess;
@@ -38,6 +49,10 @@ public sealed class PillCalculator
         return pills;
     }
 
+    /// <summary>
+    /// Prompts the user for the daily dosage and returns the value.
+    /// </summary>
+    /// <returns>The number of pills taken per day.</returns>
     public double GetDosageCount()
     {
         bool inputSuccess;
@@ -59,6 +74,13 @@ public sealed class PillCalculator
         return dosage;
     }
 
+    /// <summary>
+    /// Calculates the reminder day based on the final day, avoiding weekends and holidays.
+    /// </summary>
+    /// <param name="finalDay">The final day when pills will run out.</param>
+    /// <param name="countryCode">The country code for holiday lookup.</param>
+    /// <param name="administrativeDivision">The administrative division (e.g., state) for holiday lookup.</param>
+    /// <returns>The calculated reminder date, adjusted for weekends and holidays.</returns>
     public DateTime GetReminderDay(DateTime finalDay
         , string countryCode
         , string administrativeDivision)
@@ -120,6 +142,10 @@ public sealed class PillCalculator
         return reminderDay;
     }
 
+    /// <summary>
+    /// Prompts the user for the reminder event name and returns the value.
+    /// </summary>
+    /// <returns>The name for the calendar event.</returns>
     public string GetEventName()
     {
         bool inputSuccess;
@@ -141,6 +167,13 @@ public sealed class PillCalculator
         return eventName!;
     }
 
+    /// <summary>
+    /// Creates an iCalendar (.ics) file with an event and reminder.
+    /// </summary>
+    /// <param name="finalDay">The date when the pills will run out.</param>
+    /// <param name="reminderDay">The date for the reminder alarm.</param>
+    /// <param name="eventName">The name/summary of the calendar event.</param>
+    /// <returns>The file path to the generated .ics file.</returns>
     public string CreateEvent(DateTime finalDay
         , DateTime reminderDay
         , string eventName)
@@ -182,6 +215,10 @@ public sealed class PillCalculator
         return icsFile;
     }
 
+    /// <summary>
+    /// Prompts the user whether they want to perform another calculation.
+    /// </summary>
+    /// <returns><c>true</c> if the user wants to perform another calculation; otherwise, <c>false</c>.</returns>
     public bool GetDoAnotherCalculation()
     {
         bool inputSuccess;
