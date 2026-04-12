@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
+using DoenaSoft.AbstractionLayer.UI.Contracts;
 using Res = DoenaSoft.PillRefresh.Resource;
 
 namespace DoenaSoft.PillRefresh;
