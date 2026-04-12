@@ -53,21 +53,7 @@ internal static class Program
         bool doAnotherCalculation;
         do
         {
-            var pills = calculator.GetPillCount();
-
-            var dosage = calculator.GetDosageCount();
-
-            var daysLeft = Math.Floor(pills / dosage) - 1;
-
-            var finalDay = DateTime.Now.Date.AddDays(daysLeft);
-
-            _interaction.WriteLine(string.Format(Res.PillEnd, finalDay.ToShortDateString()));
-
-            var reminderDay = calculator.GetReminderDay(finalDay, countryCode, administrativeDivision);
-
-            var eventName = calculator.GetEventName();
-
-            var icsFileName = calculator.CreateEvent(finalDay, reminderDay, eventName);
+            var icsFileName = calculator.Calculate(countryCode, administrativeDivision, calculator);
 
             Process.Start("explorer.exe", icsFileName);
 
@@ -75,6 +61,8 @@ internal static class Program
         }
         while (doAnotherCalculation);
     }
+
+
 
     private static (string countryCode, string administrativeDivision, string language) GetParameters(string[] args)
     {

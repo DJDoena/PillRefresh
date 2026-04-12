@@ -24,6 +24,26 @@ public sealed class PillCalculator
         _interaction = interaction;
     }
 
+    public string Calculate(string countryCode
+        , string administrativeDivision)
+    {
+        var pills = this.GetPillCount();
+
+        var dosage = this.GetDosageCount();
+
+        var finalDay = this.CalculateFinalDay(pills, dosage);
+
+        _interaction.WriteLine(string.Format(Res.PillEnd, finalDay.ToShortDateString()));
+
+        var reminderDay = this.GetReminderDay(finalDay, countryCode, administrativeDivision);
+
+        var eventName = this.GetEventName();
+
+        var icsFileName = this.CreateEvent(finalDay, reminderDay, eventName);
+
+        return icsFileName;
+    }
+
     /// <summary>
     /// Prompts the user for the number of pills remaining and returns the value.
     /// </summary>
@@ -72,6 +92,15 @@ public sealed class PillCalculator
         } while (!inputSuccess);
 
         return dosage;
+    }
+
+    public DateTime CalculateFinalDay(double pills, double dosage)
+    {
+        var daysLeft = Math.Floor(pills / dosage) - 1;
+
+        var finalDay = DateTime.Now.Date.AddDays(daysLeft);
+
+        return finalDay;
     }
 
     /// <summary>
