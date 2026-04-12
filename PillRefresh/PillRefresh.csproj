@@ -1,6 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<AssemblyName>PillRefresh</AssemblyName>
+		<RootNamespace>DoenaSoft.PillRefresh</RootNamespace>
 		<OutputType>Exe</OutputType>
 		<TargetFramework>net10.0</TargetFramework>
 		<ApplicationIcon>djdsoft.ico</ApplicationIcon>
@@ -12,30 +14,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Content Include="djdsoft.ico" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Ical.Net" Version="5.2.0" />
-		<PackageReference Include="mitoSoft.Holidays" Version="2.0.6" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Compile Update="Resource.Designer.cs">
-			<DesignTime>True</DesignTime>
-			<AutoGen>True</AutoGen>
-			<DependentUpon>Resource.resx</DependentUpon>
-		</Compile>
-	</ItemGroup>
-
-	<ItemGroup>
-		<EmbeddedResource Update="Resource.de.resx">
-			<DependentUpon>Resource.resx</DependentUpon>
-		</EmbeddedResource>
-		<EmbeddedResource Update="Resource.resx">
-			<Generator>ResXFileCodeGenerator</Generator>
-			<LastGenOutput>Resource.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
+		<ProjectReference Include="..\PillRefreshLib\PillRefreshLib.csproj" />
 	</ItemGroup>
 
 </Project>
