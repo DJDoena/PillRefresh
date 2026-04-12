@@ -1,4 +1,6 @@
-﻿namespace DoenaSoft.PillRefresh;
+﻿using DoenaSoft.AbstractionLayer.UI.Contracts;
+
+namespace DoenaSoft.PillRefresh;
 
 internal sealed class Interaction : IInteraction
 {
@@ -16,4 +18,10 @@ internal sealed class Interaction : IInteraction
 
     public string ReadLine()
         => Console.ReadLine();
+
+    public void Write(string message)
+        => Console.Write(message);
+
+    public char ReadKey(bool intercept = false)
+        => Console.ReadKey(intercept).KeyChar;
 }
