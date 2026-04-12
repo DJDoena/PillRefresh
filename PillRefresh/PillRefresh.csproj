@@ -14,7 +14,25 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="DoenaSoft.PillRefresh" Version="1.0.0" />
+		<ProjectReference Include="..\PillRefreshLib\PillRefreshLib.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resource.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resource.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Resource.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resource.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Resource.de.resx">
+			<DependentUpon>Resource.resx</DependentUpon>
+		</EmbeddedResource>
 	</ItemGroup>
 
 </Project>

@@ -147,7 +147,4 @@
   <data name="ReminderName" xml:space="preserve">
     <value>Was soll der Titel der Erinnerung sein?</value>
   </data>
-  <data name="Welcome" xml:space="preserve">
-    <value>Willkommen zur Tablettenberechnung!</value>
-  </data>
 </root>

@@ -24,6 +24,12 @@ public sealed class PillCalculator
         _interaction = interaction;
     }
 
+    /// <summary>
+    /// Performs a complete pill supply calculation and creates a calendar reminder.
+    /// </summary>
+    /// <param name="countryCode">The ISO country code for holiday lookup (e.g., "us", "de", "gb"). Used to identify regional holidays.</param>
+    /// <param name="administrativeDivision">The administrative division within the country (e.g., state, province, canton, region). Examples: "California" (US), "Bayern" (Germany), "Zurich" (Switzerland). Used for region-specific holiday lookups.</param>
+    /// <returns>The file path to the generated iCalendar (.ics) file.</returns>
     public string Calculate(string countryCode
         , string administrativeDivision)
     {
@@ -94,6 +100,12 @@ public sealed class PillCalculator
         return dosage;
     }
 
+    /// <summary>
+    /// Calculates the final day when the pill supply will run out based on current count and daily dosage.
+    /// </summary>
+    /// <param name="pills">The current number of pills available.</param>
+    /// <param name="dosage">The number of pills taken per day.</param>
+    /// <returns>The date when the pills will run out.</returns>
     public DateTime CalculateFinalDay(double pills, double dosage)
     {
         var daysLeft = Math.Floor(pills / dosage) - 1;
@@ -107,8 +119,8 @@ public sealed class PillCalculator
     /// Calculates the reminder day based on the final day, avoiding weekends and holidays.
     /// </summary>
     /// <param name="finalDay">The final day when pills will run out.</param>
-    /// <param name="countryCode">The country code for holiday lookup.</param>
-    /// <param name="administrativeDivision">The administrative division (e.g., state) for holiday lookup.</param>
+    /// <param name="countryCode">The ISO country code for holiday lookup (e.g., "us", "de", "gb").</param>
+    /// <param name="administrativeDivision">The administrative division within the country (e.g., state, province, canton, region). Examples: "California" (US), "Bayern" (Germany), "Zurich" (Switzerland). Used for region-specific holiday lookups.</param>
     /// <returns>The calculated reminder date, adjusted for weekends and holidays.</returns>
     public DateTime GetReminderDay(DateTime finalDay
         , string countryCode

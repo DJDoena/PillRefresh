@@ -92,12 +92,37 @@ Specifies the country for holiday lookups:
 - `/countrycode=<code>` or `/country=<code>` or `/c=<code>`
 - Default: `de` (Germany)
 - Examples: `us`, `gb`, `fr`, `ch`, etc.
+- Standard: Uses ISO 3166-1 alpha-2 country codes
 
 #### Administrative Division Parameter
-Specifies the state/region for regional holiday lookups:
-- `/administrativedivision=<division>` or `/state=<division>` or `/bundesland=<division>` or `/land=<division>` or `/kanton=<division>` or `/bezirk=<division>` or `/region=<division>` or `/department=<division>`
-- Default: `RheinlandPfalz` (Rhineland-Palatinate, Germany)
-- Examples: `Bayern`, `California`, `Zurich`, etc.
+Specifies the state, province, canton, or region within a country for regional holiday lookups. Administrative divisions are geographical subdivisions within a country that have their own regional holidays in addition to national holidays.
+
+**What is an Administrative Division?**
+- **United States**: States (e.g., `California`, `Texas`, `NewYork`)
+- **Germany**: Federal states/Bundesländer (e.g., `Bayern`, `RheinlandPfalz`, `Berlin`)
+- **Switzerland**: Cantons (e.g., `Zurich`, `Geneva`, `Bern`)
+- **Canada**: Provinces/Territories (e.g., `Ontario`, `Quebec`, `BritishColumbia`)
+- **Austria**: Federal states/Bundesländer (e.g., `Wien`, `Tirol`, `Salzburg`)
+
+**Parameter Aliases:**
+- `/administrativedivision=<division>`
+- `/state=<division>` (common term in US, Germany, Austria)
+- `/bundesland=<division>` (German term for federal state)
+- `/land=<division>` (German short form)
+- `/kanton=<division>` (Swiss term for canton)
+- `/bezirk=<division>` (German term for district)
+- `/region=<division>` (general term)
+- `/department=<division>` (French term)
+
+**Default:** `RheinlandPfalz` (Rhineland-Palatinate, Germany)
+
+**Examples:**
+- United States: `California`, `Texas`, `Florida`
+- Germany: `Bayern` (Bavaria), `Hessen`, `Sachsen`
+- Switzerland: `Zurich`, `Bern`, `Geneva`
+
+**Why is this important?**
+Different regions within the same country often have different public holidays. For example, in Germany, Epiphany (January 6) is a public holiday in Bavaria but not in most other states. The application uses this information to ensure reminder dates don't fall on regional holidays when doctors' offices might be closed.
 
 #### Language Parameter
 Specifies the UI language:

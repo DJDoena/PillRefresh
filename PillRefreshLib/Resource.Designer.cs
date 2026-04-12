@@ -22,7 +22,7 @@ namespace DoenaSoft.PillRefresh {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class Resource {
+    internal class Resource {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace DoenaSoft.PillRefresh {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Resources.ResourceManager ResourceManager {
+        internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("DoenaSoft.PillRefresh.Resource", typeof(Resource).Assembly);
@@ -51,7 +51,7 @@ namespace DoenaSoft.PillRefresh {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Globalization.CultureInfo Culture {
+        internal static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to Another pill calculation? (y)es / (n)o.
         /// </summary>
-        public static string AnotherCalculation {
+        internal static string AnotherCalculation {
             get {
                 return ResourceManager.GetString("AnotherCalculation", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to Did not understand reply!.
         /// </summary>
-        public static string ErrorAnotherCalculation {
+        internal static string ErrorAnotherCalculation {
             get {
                 return ResourceManager.GetString("ErrorAnotherCalculation", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to Not a number!.
         /// </summary>
-        public static string ErrorNotANumber {
+        internal static string ErrorNotANumber {
             get {
                 return ResourceManager.GetString("ErrorNotANumber", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to Reminder is older tan today!.
         /// </summary>
-        public static string ErrorReminder {
+        internal static string ErrorReminder {
             get {
                 return ResourceManager.GetString("ErrorReminder", resourceCulture);
             }
@@ -99,7 +99,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to No name was given!.
         /// </summary>
-        public static string ErrorReminderName {
+        internal static string ErrorReminderName {
             get {
                 return ResourceManager.GetString("ErrorReminderName", resourceCulture);
             }
@@ -108,7 +108,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to You run out of pills on {0}..
         /// </summary>
-        public static string PillEnd {
+        internal static string PillEnd {
             get {
                 return ResourceManager.GetString("PillEnd", resourceCulture);
             }
@@ -117,7 +117,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to How many pills have you left?.
         /// </summary>
-        public static string PillsLeft {
+        internal static string PillsLeft {
             get {
                 return ResourceManager.GetString("PillsLeft", resourceCulture);
             }
@@ -126,7 +126,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to How many do you need to take per day?.
         /// </summary>
-        public static string PillsPerDay {
+        internal static string PillsPerDay {
             get {
                 return ResourceManager.GetString("PillsPerDay", resourceCulture);
             }
@@ -135,7 +135,7 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to How many days before that do you want a reminder?.
         /// </summary>
-        public static string ReminderDays {
+        internal static string ReminderDays {
             get {
                 return ResourceManager.GetString("ReminderDays", resourceCulture);
             }
@@ -144,18 +144,9 @@ namespace DoenaSoft.PillRefresh {
         /// <summary>
         ///   Looks up a localized string similar to What should be the name of the reminder?.
         /// </summary>
-        public static string ReminderName {
+        internal static string ReminderName {
             get {
                 return ResourceManager.GetString("ReminderName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Welcome to pill calculation!.
-        /// </summary>
-        public static string Welcome {
-            get {
-                return ResourceManager.GetString("Welcome", resourceCulture);
             }
         }
     }

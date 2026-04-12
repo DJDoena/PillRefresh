@@ -53,7 +53,7 @@ internal static class Program
         bool doAnotherCalculation;
         do
         {
-            var icsFileName = calculator.Calculate(countryCode, administrativeDivision, calculator);
+            var icsFileName = calculator.Calculate(countryCode, administrativeDivision);
 
             Process.Start("explorer.exe", icsFileName);
 

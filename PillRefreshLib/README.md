@@ -180,6 +180,24 @@ Creates a new instance of the PillCalculator with the specified interaction inte
 
 #### Methods
 
+##### Calculate()
+
+```csharp
+public string Calculate(string countryCode, string administrativeDivision)
+```
+
+Performs a complete pill supply calculation workflow: prompts for pill count and dosage, calculates the final day, determines the optimal reminder day (avoiding weekends and holidays), gets the event name, and creates the calendar file.
+
+**Parameters:**
+- `countryCode`: ISO 3166-1 alpha-2 country code for holiday lookup (e.g., "us", "de", "gb", "ch", "ca"). Used to identify regional holidays
+- `administrativeDivision`: The administrative division within the country (state, province, canton, region). Examples:
+  - United States: "California", "Texas", "NewYork"
+  - Germany: "Bayern" (Bavaria), "RheinlandPfalz", "Berlin"
+  - Switzerland: "Zurich", "Geneva", "Bern"
+  - Canada: "Ontario", "Quebec", "BritishColumbia"
+
+**Returns:** The file path to the generated iCalendar (.ics) file
+
 ##### GetPillCount()
 
 ```csharp
@@ -200,6 +218,20 @@ Prompts the user for the daily dosage.
 
 **Returns:** The number of pills taken per day (decimal value allowed)
 
+##### CalculateFinalDay()
+
+```csharp
+public DateTime CalculateFinalDay(double pills, double dosage)
+```
+
+Calculates the final day when the pill supply will run out based on current count and daily dosage.
+
+**Parameters:**
+- `pills`: The current number of pills available
+- `dosage`: The number of pills taken per day
+
+**Returns:** The date when the pills will run out
+
 ##### GetReminderDay()
 
 ```csharp
@@ -210,10 +242,14 @@ Calculates the reminder day, automatically avoiding weekends and holidays.
 
 **Parameters:**
 - `finalDay`: The date when pills will run out
-- `countryCode`: Country code for holiday lookup (e.g., "us", "de", "gb")
-- `administrativeDivision`: State/region for regional holidays (e.g., "California", "Bayern")
+- `countryCode`: ISO 3166-1 alpha-2 country code for holiday lookup (e.g., "us", "de", "gb", "ch", "ca")
+- `administrativeDivision`: The administrative division within the country (state, province, canton, region). Examples:
+  - United States: "California", "Texas", "NewYork"
+  - Germany: "Bayern" (Bavaria), "RheinlandPfalz", "Berlin"
+  - Switzerland: "Zurich", "Geneva", "Bern"
+  - Canada: "Ontario", "Quebec", "BritishColumbia"
 
-**Returns:** The calculated reminder date, adjusted for weekends and holidays
+**Returns:** The calculated reminder date, adjusted for weekends and regional holidays
 
 ##### GetEventName()
 
@@ -252,16 +288,69 @@ Prompts the user whether they want to perform another calculation.
 
 ## Holiday Support
 
-The library uses the mitoSoft.Holidays package to support holidays for numerous countries and regions. Common country codes include:
+The library uses the mitoSoft.Holidays package to support holidays for numerous countries and regions.
 
-- `de` - Germany (with states like Bayern, RheinlandPfalz, etc.)
-- `us` - United States (with states like California, Texas, etc.)
+### Understanding Country Codes and Administrative Divisions
+
+**Country Codes** use ISO 3166-1 alpha-2 standard. Common country codes include:
+
+- `de` - Germany
+- `us` - United States
 - `gb` - United Kingdom
 - `fr` - France
-- `ch` - Switzerland (with cantons)
+- `ch` - Switzerland
 - `at` - Austria
+- `ca` - Canada
+- `it` - Italy
+- `es` - Spain
 
-If no holiday calendar is found for the specified country, the library will continue without holiday adjustment and notify via the IInteraction interface.
+### What is an Administrative Division?
+
+An **administrative division** is a geographical subdivision within a country that has its own regional holidays in addition to national holidays. Different countries use different terms for these divisions:
+
+**Administrative Division Examples by Country:**
+
+| Country | Term Used | Examples | Notes |
+|---------|-----------|----------|-------|
+| United States | State | `California`, `Texas`, `NewYork`, `Florida` | 50 states with varying regional holidays |
+| Germany | Bundesland (Federal State) | `Bayern` (Bavaria), `RheinlandPfalz`, `Berlin`, `Hessen`, `Sachsen` | 16 states, each with unique holidays |
+| Switzerland | Canton | `Zurich`, `Geneva`, `Bern`, `Basel`, `Lucerne` | 26 cantons with different holiday calendars |
+| Canada | Province/Territory | `Ontario`, `Quebec`, `BritishColumbia`, `Alberta` | 10 provinces and 3 territories |
+| Austria | Bundesland | `Wien` (Vienna), `Tirol`, `Salzburg`, `Steiermark` | 9 federal states |
+| France | Region/Department | `IleDeFrance`, `Alsace`, `Provence` | Some regional variations |
+
+### Why Administrative Divisions Matter
+
+Different regions within the same country often observe different public holidays. For example:
+
+- **Germany**: Epiphany (January 6) is a public holiday in Bavaria, Baden-Württemberg, and Saxony-Anhalt, but not in other German states
+- **United States**: Many states have their own unique holidays (e.g., Patriots' Day in Massachusetts)
+- **Switzerland**: Each canton determines its own public holidays, leading to significant variation
+- **Canada**: Family Day is observed on different dates depending on the province
+
+The library uses this information to ensure reminder dates don't fall on regional holidays when medical offices might be closed.
+
+### Usage in Code
+
+```csharp
+// Example for California, United States
+DateTime reminderDay = calculator.GetReminderDay(finalDay, "us", "California");
+
+// Example for Bavaria, Germany
+DateTime reminderDay = calculator.GetReminderDay(finalDay, "de", "Bayern");
+
+// Example for Zurich, Switzerland
+DateTime reminderDay = calculator.GetReminderDay(finalDay, "ch", "Zurich");
+```
+
+### Holiday Calendar Availability
+
+If no holiday calendar is found for the specified country or administrative division, the library will:
+- Continue without holiday adjustment
+- Notify via the `IInteraction` interface
+- Still adjust for weekends (Saturday/Sunday)
+
+This ensures the application remains functional even for regions without comprehensive holiday data.
 
 ## Calendar Compatibility
 
