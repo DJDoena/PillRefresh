@@ -6,8 +6,6 @@
 		<TargetFrameworks>net10.0;net472;netstandard2.0</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<LangVersion>latest</LangVersion>
-		<Version>1.0.1</Version>
-		<FileVersion>1.0.1</FileVersion>
 		<PackageId>DoenaSoft.PillRefresh</PackageId>
 		<Title>PillRefresh - Medication Reminder Calculator</Title>
 		<Authors>DJ Doena</Authors>
@@ -26,6 +24,8 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
 		<NeutralLanguage>en</NeutralLanguage>
+		<Version>1.0.2</Version>
+		<FileVersion>1.0.2</FileVersion>
 	</PropertyGroup>
 
 	<ItemGroup>

@@ -106,7 +106,8 @@ public sealed class PillCalculator
     /// <param name="pills">The current number of pills available.</param>
     /// <param name="dosage">The number of pills taken per day.</param>
     /// <returns>The date when the pills will run out.</returns>
-    public DateTime CalculateFinalDay(double pills, double dosage)
+    public DateTime CalculateFinalDay(double pills
+        , double dosage)
     {
         var daysLeft = Math.Floor(pills / dosage) - 1;
 
@@ -247,7 +248,14 @@ public sealed class PillCalculator
 
         calendar.Events.Add(finalDayEvent);
 
-        var icsFile = Path.Combine(Path.GetTempPath(), "pill.ics");
+        var fileName = $"{eventName}_{finalDay:yyyy-MM-dd}.ics";
+
+        foreach (var c in Path.GetInvalidFileNameChars())
+        {
+            fileName = fileName.Replace(c, '_');
+        }
+
+        var icsFile = Path.Combine(Path.GetTempPath(), fileName);
 
         var ics = new CalendarSerializer().SerializeToString(calendar);
 
