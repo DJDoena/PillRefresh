@@ -1,0 +1,297 @@
+﻿<Window x:Class="PillRefreshWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PillRefreshWpf.Converters"
+        xmlns:vm="clr-namespace:PillRefreshWpf.ViewModels"
+        mc:Ignorable="d"
+        Title="Pill Refresh - Medication Reminder Calculator"
+        Height="600" Width="900"
+        MinHeight="500" MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5" Icon="/djdsoft.png">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <!-- Converters -->
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+
+        <!-- Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#CCCCCC"/>
+                    <Setter Property="Foreground" Value="#666666"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#757575"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#616161"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Success Button Style -->
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#388E3C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="BorderBrush" Value="#BDBDBD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2196F3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Label Style -->
+        <Style x:Key="ModernLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+            <Setter Property="Foreground" Value="#424242"/>
+        </Style>
+
+        <!-- Header Style -->
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1976D2"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <!-- Step Header Style -->
+        <Style x:Key="StepHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#424242"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="30,20" 
+                BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Style="{StaticResource HeaderText}"
+                           Text="Medication Reminder Calculator"/>
+                <TextBlock Grid.Row="1" Text="{Binding StatusMessage}"
+                           FontSize="14" Foreground="#757575"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border Margin="30,20" Background="White" 
+                    CornerRadius="8" Padding="30"
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+                <Grid>
+                    <!-- Step 1: Country and Region -->
+                    <StackPanel Visibility="{Binding IsStep1, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource StepHeader}"
+                                   Text="Country and Region Settings"/>
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   TextWrapping="Wrap"
+                                   Text="Enter your country and administrative division (state, province, canton) to ensure reminders avoid regional holidays."/>
+
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   Text="Country Code:" Margin="0,20,0,5"/>
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding CountryCode, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="ISO country code (e.g., us, de, gb, ch)"/>
+
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   Text="Administrative Division:"/>
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding AdministrativeDivision, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="State, province, canton, or region (e.g., California, Bayern, Zurich)"/>
+
+                        <TextBlock Margin="0,15,0,0" TextWrapping="Wrap" FontSize="12" Foreground="#757575">
+                            <Run Text="Examples:"/>
+                            <LineBreak/>
+                            <Run Text="• USA: Country='us', Division='California'"/>
+                            <LineBreak/>
+                            <Run Text="• Germany: Country='de', Division='Bayern'"/>
+                            <LineBreak/>
+                            <Run Text="• Switzerland: Country='ch', Division='Zurich'"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Step 2: Pill Count -->
+                    <StackPanel Visibility="{Binding IsStep2, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource StepHeader}"
+                                   Text="Current Pill Supply"/>
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   TextWrapping="Wrap"
+                                   Text="How many pills do you currently have?"/>
+
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding PillCount, UpdateSourceTrigger=PropertyChanged}"
+                                 FontSize="18"
+                                 Margin="0,10,0,0"
+                                 ToolTip="Enter the number of pills you have (decimal values allowed)"/>
+
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="12" Foreground="#757575"
+                                   Text="You can enter decimal values (e.g., 30.5 if you have partial pills)."/>
+                    </StackPanel>
+
+                    <!-- Step 3: Dosage -->
+                    <StackPanel Visibility="{Binding IsStep3, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource StepHeader}"
+                                   Text="Daily Dosage"/>
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   TextWrapping="Wrap"
+                                   Text="How many pills do you take per day?"/>
+
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding DosageCount, UpdateSourceTrigger=PropertyChanged}"
+                                 FontSize="18"
+                                 Margin="0,10,0,0"
+                                 ToolTip="Enter your daily dosage (decimal values allowed)"/>
+
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="12" Foreground="#757575"
+                                   Text="You can enter decimal values (e.g., 2.5 if you take 2½ pills per day)."/>
+                    </StackPanel>
+
+                    <!-- Step 4: Reminder Days -->
+                    <StackPanel Visibility="{Binding IsStep4, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource StepHeader}"
+                                   Text="Reminder Settings"/>
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   TextWrapping="Wrap"
+                                   Text="How many days before your pills run out would you like to be reminded?"/>
+
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding ReminderDays, UpdateSourceTrigger=PropertyChanged}"
+                                 FontSize="18"
+                                 Margin="0,10,0,0"
+                                 ToolTip="Number of days before running out (e.g., 7 for one week notice)"/>
+
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="12" Foreground="#757575"
+                                   Text="The reminder date will be automatically adjusted to avoid weekends and holidays. We recommend at least 7 days to ensure you have time to get a new prescription."/>
+                    </StackPanel>
+
+                    <!-- Step 5: Event Name -->
+                    <StackPanel Visibility="{Binding IsStep5, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource StepHeader}"
+                                   Text="Calendar Event Name"/>
+                        <TextBlock Style="{StaticResource ModernLabel}"
+                                   TextWrapping="Wrap"
+                                   Text="Enter a name for the calendar reminder event:"/>
+
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding EventName, UpdateSourceTrigger=PropertyChanged}"
+                                 FontSize="18"
+                                 Margin="0,10,0,0"
+                                 ToolTip="E.g., 'Refill Blood Pressure Medication'"/>
+
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="12" Foreground="#757575"
+                                   Text="This will be the title of the event in your calendar application."/>
+
+                        <!-- Calculation Result -->
+                        <Border Margin="0,20,0,0" Padding="15" Background="#E3F2FD"
+                                CornerRadius="4" BorderBrush="#2196F3" BorderThickness="1"
+                                Visibility="{Binding IsCalculationComplete, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Text="{Binding CalculationResult}"
+                                       TextWrapping="Wrap"
+                                       FontFamily="Consolas"
+                                       FontSize="13"
+                                       Foreground="#1565C0"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+
+        <!-- Footer with Navigation Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="30,15"
+                BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Buttons -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="◄ Previous"
+                            Command="{Binding PreviousCommand}"/>
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Content="⟲ Start Over"
+                            Command="{Binding ResetCommand}"/>
+                </StackPanel>
+
+                <!-- Right Buttons -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Style="{StaticResource ModernButton}"
+                            Content="Next ►"
+                            Command="{Binding NextCommand}"
+                            Visibility="{Binding IsCalculationComplete, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                    <Button Style="{StaticResource SuccessButton}"
+                            Content="✓ Calculate"
+                            Command="{Binding CalculateCommand}"
+                            Visibility="{Binding IsCalculationComplete, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                    <Button Style="{StaticResource SuccessButton}"
+                            Content="📅 Open Calendar File"
+                            Command="{Binding OpenFileCommand}"
+                            Visibility="{Binding IsCalculationComplete, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PillRefresh/PillRefresh.csproj" />
+  <Project Path="PillRefreshLib/PillRefreshLib.csproj" />
+  <Project Path="PillRefreshWpf/PillRefreshWpf.csproj" />
+</Solution>
