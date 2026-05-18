@@ -39,10 +39,10 @@ public class WpfInteraction : IInteraction
         }
     }
 
-    public char ReadKey(bool intercept = false)
+    public (char key, KeyModifiers modifiers) ReadKey(bool intercept)
     {
         // Not applicable for WPF - return default
-        return '\0';
+        return ('\0', KeyModifiers.None);
     }
 
     public void QueueInput(string input)

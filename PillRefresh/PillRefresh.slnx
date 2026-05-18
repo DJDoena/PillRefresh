@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="../README.md" />
-  </Folder>
-  <Project Path="../PillRefreshLib/PillRefreshLib.csproj" Id="24124aba-3258-4516-b2cb-b16123685c0c" />
-  <Project Path="../PillRefreshWpf/PillRefreshWpf.csproj" />
-  <Project Path="PillRefresh.csproj" />
-</Solution>
