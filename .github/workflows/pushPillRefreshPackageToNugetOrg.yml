@@ -22,11 +22,12 @@ jobs:
     name: Update NuGet package
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v1
+        uses: actions/setup-dotnet@v6
         with:
+          dotnet-version: '10.0.x'
           source-url: ${{env.SOURCE_URL}}  
         env:
           NUGET_AUTH_TOKEN: ${{secrets.NUGET_API_KEY}}
