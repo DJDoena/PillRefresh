@@ -10,7 +10,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DoenaSoft.PillRefresh" Version="1.0.5" />
+		<ProjectReference Include="..\PillRefreshLib\PillRefreshLib.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
